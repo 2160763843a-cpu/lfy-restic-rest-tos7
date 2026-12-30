@@ -1,0 +1,181 @@
+[zh-cn]
+name = "Restic REST Server（社区打包版）"
+auth = "LFY"
+descript = "高性能开源 Restic 加密备份仓库 HTTP REST 后端服务端（无 Web 管理界面），专供 restic 客户端通过 rest: 协议高速增量备份与恢复数据，支持 .htpasswd 认证、只追加防勒索模式（--append-only）与用户私有仓库隔离，全部备份仓库保存在本地 NAS 中。本应用基于开源项目 Restic REST Server（BSD-2-Clause）打包，非官方出品。上游项目：https://github.com/restic/rest-server"
+release_note = "1. 首次发布 0.15.0，原样引用官方 Docker Hub 多架构镜像 restic/rest-server:0.15.0（支持 x86_64 / aarch64）。</br>2. 默认以非 root 用户（UID/GID 1000:1000）离线运行，启用 .htpasswd 认证（首次启动自动创建空 /data/.htpasswd），持久化挂载 ./data:/data，内置 /healthz 健康检查。"
+important = "需先在 TOS 应用中心安装并启用 DockerEngine，默认映射端口 18800（本应用为 Restic 备份仓库 REST 服务端，无 Web 界面；/healthz 返回 204，根路径 / 需认证返回 401）。默认开启 .htpasswd 认证且初始无账号，请先执行 docker exec -it lfy-restic-rest create_user <用户名> 添加账号后再通过 restic -r rest:http://<用户名>:<密码>@<NAS_IP>:18800/ 连接；切勿在不可信网络通过 DISABLE_AUTHENTICATION 禁用认证，公网暴露建议前置 HTTPS 反向代理。"
+
+[zh-hk]
+name = "Restic REST Server（社群打包版）"
+auth = "LFY"
+descript = "高效能開源 Restic 加密備份儲存庫 HTTP REST 後端伺服器（無 Web 管理介面），專供 restic 用戶端透過 rest: 協定高速增量備份與還原資料，支援 .htpasswd 驗證、僅附加防勒索模式（--append-only）與使用者私有儲存庫隔離，全部備份資料均儲存在本地 NAS 中。本應用基於開源專案 Restic REST Server（BSD-2-Clause）打包，非官方出品。上游專案：https://github.com/restic/rest-server"
+release_note = "1. 首次發佈 0.15.0，原樣引用官方 Docker Hub 多架構映像 restic/rest-server:0.15.0（支援 x86_64 / aarch64）。</br>2. 預設以非 root 使用者（UID/GID 1000:1000）離線執行，啟用 .htpasswd 驗證（首次啟動自動建立空 /data/.htpasswd），持久化掛載 ./data:/data，內建 /healthz 健康檢查。"
+important = "需先在 TOS 應用中心安裝並啟用 DockerEngine，預設對應連接埠 18800（本應用為 Restic 備份儲存庫 REST 伺服器，無 Web 介面；/healthz 回傳 204，根路徑 / 需驗證回傳 401）。預設開啟 .htpasswd 驗證且初始無帳號，請先執行 docker exec -it lfy-restic-rest create_user <使用者名稱> 新增帳號後再透過 restic -r rest:http://<使用者名稱>:<密碼>@<NAS_IP>:18800/ 連線；切勿在不可信網路透過 DISABLE_AUTHENTICATION 停用驗證，公網暴露建議前置 HTTPS 反向代理。"
+
+[en-us]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[ko-kr]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[ja-jp]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[de-de]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[fr-fr]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[it-it]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[es-es]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[hu-hu]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[pl-pl]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[tr-tr]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[ru-ru]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[pt-pt]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[cs-cz]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[da-dk]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[nl-nl]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[nb-no]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[sv-se]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[el-gr]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[ro-ro]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[th-th]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[vi-vn]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[id-id]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[ar-sa]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
+
+[he-il]
+name = "Restic REST Server (Community)"
+auth = "LFY"
+descript = "A high-performance, open-source HTTP REST backend server for restic encrypted backup repositories (headless backup server without a Web UI). Supports .htpasswd Basic Auth, append-only ransomware protection (--append-only), and private per-user repositories stored on your local NAS. Unofficial third-party package based on the open-source Restic REST Server project (BSD-2-Clause License). Upstream: https://github.com/restic/rest-server"
+release_note = "1. Initial release 0.15.0, unmodified packaging of the official Docker Hub multi-arch image restic/rest-server:0.15.0 (x86_64 / aarch64).</br>2. Runs offline-ready as non-root user (UID/GID 1000:1000) with default .htpasswd authentication enabled (auto-creates empty /data/.htpasswd), persistent ./data:/data storage, and /healthz healthcheck."
+important = "Requires DockerEngine from TOS App Center (port 18800; headless restic REST backup server with no Web UI; /healthz returns 204 and / returns 401 until authenticated). Authentication via /data/.htpasswd is enabled by default with no initial users; create an account via docker exec -it lfy-restic-rest create_user <username>, then connect with restic -r rest:http://<user>:<pass>@<NAS_IP>:18800/. Do not expose without authentication (DISABLE_AUTHENTICATION) on untrusted networks; use an HTTPS reverse proxy for public access."
