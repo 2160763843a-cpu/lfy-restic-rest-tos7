@@ -168,3 +168,11 @@ cd lfy-restic-rest
 - **打包文件许可证**：本仓库中的 TOS 7 打包配置、构建脚本、原创图标与说明文档（`src/`、`build.sh`、`README.md`）采用 **MIT License** 发布，详见 [LICENSE](./LICENSE)。
 - **上游软件许可证**：上游项目 **Restic REST Server**（<https://github.com/restic/rest-server>，`Copyright © 2015, Bertil Chapuis`；`Copyright © 2016, Zlatko Čalušić, Alexander Neumann`；`Copyright © 2017, The Rest Server Authors`）采用 **BSD-2-Clause License** 开源，完整未删节的上游 BSD 2-Clause 许可证全文附于 [LICENSE](./LICENSE)。
 - **未修改原样分发声明**：本应用仅通过 `docker-compose.yml` 引用 Docker Hub 官方发布的 `restic/rest-server:0.15.0` 镜像，未修改或重新编译任何上游源码或二进制文件。
+
+## Privacy Policy
+
+Privacy policy (data stored on your NAS, retention, user rights, security
+measures, third-party sharing, deletion channel):
+https://github.com/2160763843a-cpu/lfy-restic-rest-tos7/blob/main/PRIVACY.md
+
+Third-party API disclosure: No third-party APIs are called. Only restic clients you configure connect to this server.
